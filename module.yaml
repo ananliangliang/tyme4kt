@@ -1,0 +1,21 @@
+product:
+  type: kmp/lib
+  platforms: [ android, iosArm64, iosSimulatorArm64, js, jvm, wasmJs ]
+
+repositories:
+  - id: mavenLocal
+    url: mavenLocal
+    publish: true
+    resolve: false
+
+test-dependencies:
+  - $kotlin.test
+
+settings:
+  jvm:
+    release: 8
+  publishing:
+    enabled: true
+    group: io.github.ananliangliang
+    artifactId: tyme4kt
+    version: 1.5.2-kotlin-toolchain

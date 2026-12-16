@@ -1,4 +1,4 @@
-# Tyme4kt
+# Tyme4kt [![Kotlin](https://img.shields.io/badge/kotlin-2.5.0-blue.svg?logo=kotlin)](http://kotlinlang.org)
 
 Tyme4kt 是一个 Kotlin Multiplatform 日历库，支持公历、农历、藏历、回历，以及节气、月相、干支、生肖、星座和法定假日等。
 

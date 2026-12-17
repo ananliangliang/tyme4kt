@@ -2,6 +2,7 @@ product:
   type: kmp/lib
   platforms: [ android, iosArm64, iosSimulatorArm64, js, jvm, wasmJs ]
 
+description: A Kotlin Multiplatform calendar library for Chinese solar calendars.
 
 
 settings:
@@ -10,3 +11,20 @@ settings:
     group: io.github.ananliangliang
     artifactId: tyme4kt
     version: 1.5.2
+    signArtifacts: true
+    publishSources: true
+    mavenCentral:
+      enabled: true
+      publishingMode: auto
+    pom:
+      name: Tyme4kt
+      url: https://github.com/ananliangliang/tyme4kt
+      scm: https://github.com/ananliangliang/tyme4kt.git
+      developers:
+        - id: ananliangliang
+          name: ananliangliang
+        - id: 6tail
+          name: 6tail
+      licenses:
+        - name: MIT License
+          url: https://opensource.org/licenses/MIT

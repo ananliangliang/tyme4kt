@@ -1,0 +1,42 @@
+name: Publish to Maven Central
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: ${{ !github.event.deleted }}
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set release version from tag
+        run: |
+          ruby -ryaml <<'RUBY'
+          tag = ENV.fetch('GITHUB_REF_NAME')
+          abort("Expected a release tag like v1.5.2, got #{tag}") unless tag.match?(/\Av[0-9]+\.[0-9]+\.[0-9]+\z/)
+
+          module_file = 'module.yaml'
+          config = YAML.safe_load(File.read(module_file))
+          config.fetch('settings').fetch('publishing')['version'] = tag.delete_prefix('v')
+          File.write(module_file, YAML.dump(config))
+          RUBY
+
+      - name: Test
+        run: ./kotlin test
+
+      - name: Publish to Maven Central
+        env:
+          KOTLIN_TOOLCHAIN_MAVEN_CENTRAL_USERNAME: ${{ secrets.KOTLIN_TOOLCHAIN_MAVEN_CENTRAL_USERNAME }}
+          KOTLIN_TOOLCHAIN_MAVEN_CENTRAL_PASSWORD: ${{ secrets.KOTLIN_TOOLCHAIN_MAVEN_CENTRAL_PASSWORD }}
+          KOTLIN_TOOLCHAIN_SIGNING_KEY: ${{ secrets.KOTLIN_TOOLCHAIN_SIGNING_KEY }}
+          KOTLIN_TOOLCHAIN_SIGNING_KEY_ID: ${{ secrets.KOTLIN_TOOLCHAIN_SIGNING_KEY_ID }}
+        run: ./kotlin publish mavenCentral

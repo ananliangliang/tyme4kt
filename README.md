@@ -19,7 +19,26 @@ Tyme4kt 是一个 Kotlin Multiplatform 日历库，支持公历、农历、藏�
 
 ## 发布与依赖
 
-后续计划以自己的 Maven group ID `io.github.ananliangliang` 发布。当前的发布配置见 [`module.yaml`](module.yaml)，可先将构建产物发布到本地 Maven 仓库。
+推送 `v<主版本>.<次版本>.<修订号>` 格式的 Git 标签后，GitHub Actions 会运行 JVM 测试，并签名和发布所有目标平台的产物。发布版本取自标签，例如 `v1.5.2` 对应 `io.github.ananliangliang:tyme4kt:1.5.2`。发布后，使用方可在 Gradle 仓库配置中启用 `mavenCentral()`。参见[发布工作流](.github/workflows/publish.yml)和[模块配置](module.yaml)。
+
+首次发布前，在 [Central Portal](https://central.sonatype.com/) 验证 `io.github.ananliangliang` 命名空间并生成 User Token。将签名公钥上传到 [Maven Central 支持的公钥服务器](https://central.sonatype.org/publish/requirements/gpg/)，然后在 GitHub 仓库的 **Settings → Secrets and variables → Actions** 中添加以下 Repository Secrets。
+
+| Secret | 值 |
+| --- | --- |
+| `MAVEN_CENTRAL_USERNAME` | Central Portal User Token 的用户名 |
+| `MAVEN_CENTRAL_PASSWORD` | Central Portal User Token 的密码 |
+| `MAVEN_CENTRAL_SIGNING_KEY` | `gpg --armor --export-secret-keys <KEY_ID>` 导出的 ASCII 格式私钥 |
+| `MAVEN_CENTRAL_SIGNING_KEY_PASSPHRASE` | 私钥口令，未设口令时可省略 |
+| `MAVEN_CENTRAL_SIGNING_KEY_ID` | 签名密钥 ID，有多个可用的签名子密钥时填写 |
+
+将发布配置合入待发布的提交后，创建并推送标签。
+
+```sh
+git tag -a v1.5.2 -m "Release 1.5.2"
+git push origin v1.5.2
+```
+
+也可以将构建产物发布到本地 Maven 仓库。
 
 ```sh
 ./kotlin publish mavenLocal
@@ -28,7 +47,7 @@ Tyme4kt 是一个 Kotlin Multiplatform 日历库，支持公历、农历、藏�
 本地发布后，在使用 Gradle 的 Kotlin Multiplatform 项目中启用 `mavenLocal()`，并在 `commonMain` 的依赖中加入以下坐标。
 
 ```kotlin
-implementation("io.github.ananliangliang:tyme4kt:1.5.2-kotlin-toolchain")
+implementation("io.github.ananliangliang:tyme4kt:1.5.2")
 ```
 
 ## 示例

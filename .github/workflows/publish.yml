@@ -30,9 +30,6 @@ jobs:
           File.write(module_file, YAML.dump(config))
           RUBY
 
-      - name: Test
-        run: ./kotlin test
-
       - name: Publish to Maven Central
         env:
           KOTLIN_TOOLCHAIN_MAVEN_CENTRAL_USERNAME: ${{ secrets.KOTLIN_TOOLCHAIN_MAVEN_CENTRAL_USERNAME }}
